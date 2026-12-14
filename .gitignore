@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.wav
+*.mp4
+*.log
+*.err
+*.out
+logs/
+benchmarks/results_*.json
+models/
+.pytest_cache/
+Task.docx
+CMInDS Kalpana Cluster User Guide.html

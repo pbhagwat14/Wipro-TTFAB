@@ -1,0 +1,146 @@
+{
+  "mode": "mock",
+  "turns_completed": 4,
+  "ttfab_ms": {
+    "values": [
+      208.79,
+      173.34,
+      361.39,
+      332.42
+    ],
+    "mean": 268.99,
+    "median": 270.61,
+    "min": 173.34,
+    "max": 361.39
+  },
+  "barge_in_events": [
+    {
+      "type": "barge_in",
+      "turn_id": 6,
+      "cancel_latency_ms": 23.46
+    }
+  ],
+  "visual_efficiency": {
+    "frames_received": 60,
+    "frames_kept": 4,
+    "frames_dropped": 56,
+    "drop_ratio_pct": 93.3,
+    "keyframes_sent_to_vlm": 6,
+    "estimated_tokens_without_filter": 15480,
+    "estimated_tokens_sent": 1548,
+    "estimated_tokens_saved": 13932,
+    "last_change_score": 0.0002,
+    "last_keep_reason": "heartbeat",
+    "avg_process_ms": 1.91
+  },
+  "turn_details": [
+    {
+      "type": "turn_end",
+      "turn_id": 1,
+      "speech_duration_ms": 2880.0,
+      "keyframes_used": 1,
+      "vad_to_vlm_first_token_ms": 78.64,
+      "vlm_first_token_to_clause_ms": 3.34,
+      "clause_to_tts_first_byte_ms": 126.81,
+      "ttfab_ms": 208.79,
+      "total_turn_ms": 331.95,
+      "interrupted": false,
+      "barge_in_cancel_ms": null,
+      "assistant_text": "I can see 1 distinct keyframes from your camera on turn 1. Audio streaming is active and ready for real-time follow-up questions.",
+      "visual_stats": {
+        "frames_received": 15,
+        "frames_kept": 1,
+        "frames_dropped": 14,
+        "drop_ratio_pct": 93.3,
+        "keyframes_sent_to_vlm": 1,
+        "estimated_tokens_without_filter": 3870,
+        "estimated_tokens_sent": 258,
+        "estimated_tokens_saved": 3612,
+        "last_change_score": 0.0002,
+        "last_keep_reason": "initial",
+        "avg_process_ms": 3.31
+      }
+    },
+    {
+      "type": "turn_end",
+      "turn_id": 2,
+      "speech_duration_ms": 2592.0,
+      "keyframes_used": 1,
+      "vad_to_vlm_first_token_ms": 78.77,
+      "vlm_first_token_to_clause_ms": 3.73,
+      "clause_to_tts_first_byte_ms": 90.84,
+      "ttfab_ms": 173.34,
+      "total_turn_ms": 293.46,
+      "interrupted": false,
+      "barge_in_cancel_ms": null,
+      "assistant_text": "I can see 1 distinct keyframes from your camera on turn 2. Audio streaming is active and ready for real-time follow-up questions.",
+      "visual_stats": {
+        "frames_received": 30,
+        "frames_kept": 2,
+        "frames_dropped": 28,
+        "drop_ratio_pct": 93.3,
+        "keyframes_sent_to_vlm": 2,
+        "estimated_tokens_without_filter": 7740,
+        "estimated_tokens_sent": 516,
+        "estimated_tokens_saved": 7224,
+        "last_change_score": 0.0002,
+        "last_keep_reason": "motion",
+        "avg_process_ms": 2.41
+      }
+    },
+    {
+      "type": "turn_end",
+      "turn_id": 3,
+      "speech_duration_ms": 3200.0,
+      "keyframes_used": 1,
+      "vad_to_vlm_first_token_ms": 69.82,
+      "vlm_first_token_to_clause_ms": 1.03,
+      "clause_to_tts_first_byte_ms": 290.54,
+      "ttfab_ms": 361.39,
+      "total_turn_ms": 488.07,
+      "interrupted": false,
+      "barge_in_cancel_ms": null,
+      "assistant_text": "I can see 1 distinct keyframes from your camera on turn 3. Audio streaming is active and ready for real-time follow-up questions.",
+      "visual_stats": {
+        "frames_received": 45,
+        "frames_kept": 3,
+        "frames_dropped": 42,
+        "drop_ratio_pct": 93.3,
+        "keyframes_sent_to_vlm": 3,
+        "estimated_tokens_without_filter": 11610,
+        "estimated_tokens_sent": 774,
+        "estimated_tokens_saved": 10836,
+        "last_change_score": 0.0002,
+        "last_keep_reason": "motion",
+        "avg_process_ms": 2.09
+      }
+    },
+    {
+      "type": "turn_end",
+      "turn_id": 4,
+      "speech_duration_ms": 2752.0,
+      "keyframes_used": 1,
+      "vad_to_vlm_first_token_ms": 71.54,
+      "vlm_first_token_to_clause_ms": 1.88,
+      "clause_to_tts_first_byte_ms": 259.01,
+      "ttfab_ms": 332.42,
+      "total_turn_ms": 454.49,
+      "interrupted": false,
+      "barge_in_cancel_ms": null,
+      "assistant_text": "I can see 1 distinct keyframes from your camera on turn 4. Audio streaming is active and ready for real-time follow-up questions.",
+      "visual_stats": {
+        "frames_received": 60,
+        "frames_kept": 4,
+        "frames_dropped": 56,
+        "drop_ratio_pct": 93.3,
+        "keyframes_sent_to_vlm": 4,
+        "estimated_tokens_without_filter": 15480,
+        "estimated_tokens_sent": 1032,
+        "estimated_tokens_saved": 14448,
+        "last_change_score": 0.0002,
+        "last_keep_reason": "heartbeat",
+        "avg_process_ms": 1.91
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Optional GPU dependencies for local L40S / CUDA deployment
+# Install alongside requirements.txt on the GPU server:
+#   pip install -r requirements.txt -r requirements-gpu.txt
+faster-whisper>=1.1.0
+nvidia-cublas-cu12
+nvidia-cudnn-cu12
+vllm>=0.7.0

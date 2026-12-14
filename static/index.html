@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-Time Multimodal Voice Agent</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #233047;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #4f8cff;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.45;
+    }
+    .container { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.25rem; font-weight: 650; }
+    .subtitle { font-size: 0.85rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, input[type="text"] {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 14px; font-size: 0.9rem;
+    }
+    button { cursor: pointer; font-weight: 600; transition: opacity 0.15s; }
+    button:hover:not(:disabled) { opacity: 0.88; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.danger { background: var(--red); border-color: var(--red); color: #fff; }
+    .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .video-wrap {
+      position: relative; background: #000; border-radius: 8px; overflow: hidden;
+      aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center;
+    }
+    video { width: 100%; height: 100%; object-fit: cover; }
+    .pill {
+      position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600; background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .pill.right { left: auto; right: 10px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 720px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    .metric {
+      background: #0e1420; border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+    }
+    .metric .label { font-size: 0.75rem; color: var(--muted); }
+    .metric .value { font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
+    .good { color: var(--green); }
+    .warn { color: var(--amber); }
+    .bad { color: var(--red); }
+    .chat-log {
+      flex: 1; min-height: 290px; max-height: 380px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px; padding-right: 4px;
+    }
+    .msg {
+      padding: 10px 12px; border-radius: 10px; font-size: 0.92rem;
+      background: #0e1420; border: 1px solid var(--border);
+    }
+    .msg.assistant { border-left: 3px solid var(--accent); }
+    .msg.event { font-size: 0.8rem; color: var(--muted); border-style: dashed; }
+    .text-bar { display: flex; gap: 8px; }
+    .text-bar input { flex: 1; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.75rem;
+      background: #1b2538; color: var(--muted); margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Real-Time Multimodal Voice Agent</h1>
+        <div class="subtitle" id="backendInfo">Disconnected</div>
+      </div>
+      <div class="controls">
+        <select id="modeSelect">
+          <option value="">Default (Env Config)</option>
+          <option value="openai_compat">Local GPU (vLLM / OpenAI-Compat)</option>
+          <option value="gemini">Gemini Flash Stream</option>
+          <option value="mock">Mock Offline Stream</option>
+        </select>
+        <button id="startBtn" class="primary">Start Live Session</button>
+        <button id="stopBtn" class="danger" disabled>Stop</button>
+        <button id="resetBtn" disabled>Reset Context</button>
+      </div>
+    </header>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="label">Last TTFAB (&lt;500ms)</div>
+        <div class="value" id="ttfabVal">-- ms</div>
+      </div>
+      <div class="metric">
+        <div class="label">Barge-In Cancel (&lt;150ms)</div>
+        <div class="value" id="bargeVal">-- ms</div>
+      </div>
+      <div class="metric">
+        <div class="label">Frames Filtered Out</div>
+        <div class="value" id="filterVal">0%</div>
+      </div>
+      <div class="metric">
+        <div class="label">Est. Tokens Saved</div>
+        <div class="value" id="tokensVal">0</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="video-wrap">
+          <video id="webcam" autoplay playsinline muted></video>
+          <div class="pill" id="vadPill">VAD: Idle</div>
+          <div class="pill right" id="framePill">Vision: Waiting</div>
+        </div>
+        <div>
+          <span class="badge" id="framesStat">Frames: 0 kept / 0 recv</span>
+          <span class="badge" id="asrStat">ASR: -- ms</span>
+          <span class="badge" id="vlmFirstStat">VLM TTFT: -- ms</span>
+          <span class="badge" id="ttsFirstStat">TTS Synth: -- ms</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chat-log" id="chatLog">
+          <div class="msg event">Click <b>Start Live Session</b> to stream webcam + mic (speak naturally and interrupt anytime).</div>
+        </div>
+        <form class="text-bar" id="textForm">
+          <input type="text" id="textInput" placeholder="Or type a prompt with live camera context..." disabled />
+          <button type="submit" id="sendBtn" disabled>Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

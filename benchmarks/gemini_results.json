@@ -1,0 +1,118 @@
+{
+  "mode": "gemini",
+  "turns_completed": 3,
+  "ttfab_ms": {
+    "values": [
+      7953.89,
+      9539.87,
+      9540.59
+    ],
+    "mean": 9011.45,
+    "median": 9539.87,
+    "min": 7953.89,
+    "max": 9540.59
+  },
+  "barge_in_events": [
+    {
+      "type": "barge_in",
+      "turn_id": 5,
+      "cancel_latency_ms": 1.0
+    }
+  ],
+  "visual_efficiency": {
+    "frames_received": 45,
+    "frames_kept": 3,
+    "frames_dropped": 42,
+    "drop_ratio_pct": 93.3,
+    "keyframes_sent_to_vlm": 5,
+    "estimated_tokens_without_filter": 11610,
+    "estimated_tokens_sent": 1290,
+    "estimated_tokens_saved": 10320,
+    "last_change_score": 0.0002,
+    "last_keep_reason": "motion",
+    "avg_process_ms": 1.68
+  },
+  "turn_details": [
+    {
+      "type": "turn_end",
+      "turn_id": 1,
+      "speech_duration_ms": 2848.0,
+      "keyframes_used": 1,
+      "vad_to_vlm_first_token_ms": 7809.49,
+      "vlm_first_token_to_clause_ms": 1.33,
+      "clause_to_tts_first_byte_ms": 143.07,
+      "ttfab_ms": 7953.89,
+      "total_turn_ms": 7964.37,
+      "interrupted": false,
+      "barge_in_cancel_ms": null,
+      "assistant_text": "You're holding up a red square with the words red cube written on it in white.",
+      "visual_stats": {
+        "frames_received": 15,
+        "frames_kept": 1,
+        "frames_dropped": 14,
+        "drop_ratio_pct": 93.3,
+        "keyframes_sent_to_vlm": 1,
+        "estimated_tokens_without_filter": 3870,
+        "estimated_tokens_sent": 258,
+        "estimated_tokens_saved": 3612,
+        "last_change_score": 0.0002,
+        "last_keep_reason": "initial",
+        "avg_process_ms": 1.28
+      }
+    },
+    {
+      "type": "turn_end",
+      "turn_id": 2,
+      "speech_duration_ms": 2464.0,
+      "keyframes_used": 1,
+      "vad_to_vlm_first_token_ms": 9253.1,
+      "vlm_first_token_to_clause_ms": 60.42,
+      "clause_to_tts_first_byte_ms": 226.34,
+      "ttfab_ms": 9539.87,
+      "total_turn_ms": 9615.7,
+      "interrupted": false,
+      "barge_in_cancel_ms": null,
+      "assistant_text": "You switched from the red square to a blue one, which says blue cup on it.",
+      "visual_stats": {
+        "frames_received": 30,
+        "frames_kept": 2,
+        "frames_dropped": 28,
+        "drop_ratio_pct": 93.3,
+        "keyframes_sent_to_vlm": 2,
+        "estimated_tokens_without_filter": 7740,
+        "estimated_tokens_sent": 516,
+        "estimated_tokens_saved": 7224,
+        "last_change_score": 0.0002,
+        "last_keep_reason": "motion",
+        "avg_process_ms": 1.6
+      }
+    },
+    {
+      "type": "turn_end",
+      "turn_id": 3,
+      "speech_duration_ms": 3168.0,
+      "keyframes_used": 1,
+      "vad_to_vlm_first_token_ms": 9399.5,
+      "vlm_first_token_to_clause_ms": 53.54,
+      "clause_to_tts_first_byte_ms": 87.55,
+      "ttfab_ms": 9540.59,
+      "total_turn_ms": 9548.96,
+      "interrupted": false,
+      "barge_in_cancel_ms": null,
+      "assistant_text": "That's a green square with the words green box on it.",
+      "visual_stats": {
+        "frames_received": 45,
+        "frames_kept": 3,
+        "frames_dropped": 42,
+        "drop_ratio_pct": 93.3,
+        "keyframes_sent_to_vlm": 3,
+        "estimated_tokens_without_filter": 11610,
+        "estimated_tokens_sent": 774,
+        "estimated_tokens_saved": 10836,
+        "last_change_score": 0.0002,
+        "last_keep_reason": "motion",
+        "avg_process_ms": 1.68
+      }
+    }
+  ]
+}
